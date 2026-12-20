@@ -1,0 +1,1 @@
+# SlotSync - Smart Slot and Queue Booking App
