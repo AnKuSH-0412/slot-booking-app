@@ -15,6 +15,14 @@ export default function App() {
     );
   }
 
+  const handleCancelSlot = (slotId) => {
+    setSlots((prevSlots) =>
+      prevSlots.map((slot) =>
+        slot.id === slotId ? { ...slot, status: 'Available' } : slot
+      )
+    );
+  };
+
   const filteredSlots =
     selectedCategory === 'All'
       ? slots
@@ -29,7 +37,11 @@ export default function App() {
       />
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <SlotList slots={filteredSlots} onBookSlot={handleBookSlot} />
+        <SlotList
+          slots={filteredSlots}
+          onBookSlot={handleBookSlot}
+          onCancelSlot={handleCancelSlot}
+        />
       </main>
     </div>
   );

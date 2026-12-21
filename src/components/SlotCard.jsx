@@ -1,12 +1,13 @@
-export default function SlotCard({ slot, onBook }) {
-  const isAvailable = slot.status === 'Available';
+export default function SlotCard({ slot, onBook, onCancel }) {
+  const { id, title, category, time, status } = slot;
+  const isAvailable = status === 'Available';
 
   return (
     <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
       <div>
         <div className="mb-3 flex items-center justify-between gap-2">
           <span className="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">
-            {slot.category}
+            {category}
           </span>
 
           <span
@@ -21,27 +22,31 @@ export default function SlotCard({ slot, onBook }) {
                 isAvailable ? 'bg-emerald-500' : 'bg-slate-400'
               }`}
             />
-            {slot.status}
+            {status}
           </span>
         </div>
 
-        <h2 className="text-lg font-semibold text-slate-900">{slot.title}</h2>
-        <p className="mt-1 text-sm text-slate-600">{slot.time}</p>
+        <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+        <p className="mt-1 text-sm text-slate-600">{time}</p>
       </div>
 
       <div className="mt-5">
         {isAvailable ? (
           <button
             type="button"
-            onClick={() => onBook(slot.id)}
+            onClick={() => onBook(id)}
             className="w-full cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
           >
             Book Slot
           </button>
         ) : (
-          <p className="rounded-lg bg-slate-50 px-4 py-2 text-center text-sm font-medium text-slate-400">
-            Already Booked
-          </p>
+          <button
+            type="button"
+            onClick={() => onCancel(id)}
+            className="w-full cursor-pointer rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-600 transition hover:border-red-400 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+          >
+            Cancel Booking
+          </button>
         )}
       </div>
     </article>
