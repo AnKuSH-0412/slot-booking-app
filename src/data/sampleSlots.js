@@ -44,14 +44,14 @@ export const INITIAL_SLOTS = [
     status: 'Booked',
   },
     {
-    id: 6,
+    id: 7,
     title: 'Resume & Career Review',
     category: 'Advising',
     time: '4:00 PM – 4:30 PM',
     status: 'Booked',
   },
     {
-    id: 6,
+    id: 8,
     title: 'Resume & Career Review',
     category: 'Advising',
     time: '4:00 PM – 4:30 PM',

@@ -6,6 +6,7 @@ import { CATEGORIES, INITIAL_SLOTS } from './data/sampleSlots';
 export default function App() {
   const [slots, setSlots] = useState(INITIAL_SLOTS);
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
   function handleBookSlot(slotId) {
     setSlots((prevSlots) =>
@@ -23,10 +24,15 @@ export default function App() {
     );
   };
 
-  const filteredSlots =
-    selectedCategory === 'All'
-      ? slots
-      : slots.filter((slot) => slot.category === selectedCategory);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredSlots = slots.filter(({ category,time, title }) => {
+    const matchesCategory =
+      selectedCategory === 'All' || category === selectedCategory;
+    const matchesSearch = title.toLowerCase().includes(normalizedQuery) || time.toLowerCase().includes(normalizedQuery);
+
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -34,6 +40,8 @@ export default function App() {
         categories={CATEGORIES}
         selectedCategory={selectedCategory}
         onSelectCategory={setSelectedCategory}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
       />
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">

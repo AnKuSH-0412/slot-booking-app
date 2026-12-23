@@ -4,7 +4,7 @@ export default function SlotList({ slots, onBookSlot, onCancelSlot }) {
   if (slots.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-        No time slots found for this category.
+        No slots match your search.
       </p>
     );
   }
