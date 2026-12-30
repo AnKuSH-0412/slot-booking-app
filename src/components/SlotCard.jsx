@@ -5,7 +5,7 @@ export default function SlotCard({ slot, onBook, onCancel }) {
   return (
     <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
       <div>
-        <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="mb-3 flex items-center justify-between gap-2 hover:shadow-md transition-shadow">
           <span className="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">
             {category}
           </span>
