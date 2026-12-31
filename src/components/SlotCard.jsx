@@ -1,4 +1,4 @@
-export default function SlotCard({ slot, onBook, onCancel }) {
+export default function SlotCard({ slot, onBook, onCancel, onViewDetails }) {
   const { id, title, category, time, status } = slot;
   const isAvailable = status === 'Available';
 
@@ -30,7 +30,7 @@ export default function SlotCard({ slot, onBook, onCancel }) {
         <p className="mt-1 text-sm text-slate-600">{time}</p>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-5 flex flex-col gap-2">
         {isAvailable ? (
           <button
             type="button"
@@ -48,6 +48,14 @@ export default function SlotCard({ slot, onBook, onCancel }) {
             Cancel Booking
           </button>
         )}
+
+        <button
+          type="button"
+          onClick={() => onViewDetails(slot)}
+          className="w-full cursor-pointer rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
+        >
+          View Details
+        </button>
       </div>
     </article>
   );

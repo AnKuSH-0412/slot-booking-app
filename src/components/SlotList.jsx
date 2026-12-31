@@ -1,6 +1,11 @@
 import SlotCard from './SlotCard';
 
-export default function SlotList({ slots, onBookSlot, onCancelSlot }) {
+export default function SlotList({
+  slots,
+  onBookSlot,
+  onCancelSlot,
+  onViewDetails,
+}) {
   const availableCount = slots.filter(
     ({ status }) => status === 'Available'
   ).length;
@@ -40,6 +45,7 @@ export default function SlotList({ slots, onBookSlot, onCancelSlot }) {
               slot={slot}
               onBook={onBookSlot}
               onCancel={onCancelSlot}
+              onViewDetails={onViewDetails}
             />
           ))}
         </div>

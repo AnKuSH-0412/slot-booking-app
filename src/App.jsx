@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Header from './components/Header';
+import SlotDetailsModal from './components/SlotDetailsModal';
 import SlotList from './components/SlotList';
 import { CATEGORIES, INITIAL_SLOTS } from './data/sampleSlots';
 
@@ -7,6 +8,7 @@ export default function App() {
   const [slots, setSlots] = useState(INITIAL_SLOTS);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSlot, setSelectedSlot] = useState(null);
 
   function handleBookSlot(slotId) {
     setSlots((prevSlots) =>
@@ -34,6 +36,10 @@ export default function App() {
     return matchesCategory && matchesSearch;
   });
 
+  const activeSlot = selectedSlot
+    ? slots.find((slot) => slot.id === selectedSlot.id) ?? null
+    : null;
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Header
@@ -49,8 +55,16 @@ export default function App() {
           slots={filteredSlots}
           onBookSlot={handleBookSlot}
           onCancelSlot={handleCancelSlot}
+          onViewDetails={setSelectedSlot}
         />
       </main>
+
+      <SlotDetailsModal
+        slot={activeSlot}
+        onClose={() => setSelectedSlot(null)}
+        onBook={handleBookSlot}
+        onCancel={handleCancelSlot}
+      />
     </div>
   );
 }
