@@ -10,10 +10,12 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSlot, setSelectedSlot] = useState(null);
 
-  function handleBookSlot(slotId) {
+  function handleBookSlot(slotId, bookerName) {
     setSlots((prevSlots) =>
       prevSlots.map((slot) =>
-        slot.id === slotId ? { ...slot, status: 'Booked' } : slot
+        slot.id === slotId
+          ? { ...slot, status: 'Booked', bookedBy: bookerName.trim() }
+          : slot
       )
     );
   }
@@ -21,7 +23,9 @@ export default function App() {
   const handleCancelSlot = (slotId) => {
     setSlots((prevSlots) =>
       prevSlots.map((slot) =>
-        slot.id === slotId ? { ...slot, status: 'Available' } : slot
+        slot.id === slotId
+          ? { ...slot, status: 'Available', bookedBy: '' }
+          : slot
       )
     );
   };
@@ -60,6 +64,7 @@ export default function App() {
       </main>
 
       <SlotDetailsModal
+        key={activeSlot?.id}
         slot={activeSlot}
         onClose={() => setSelectedSlot(null)}
         onBook={handleBookSlot}
