@@ -1,4 +1,12 @@
 import { useState } from 'react';
+import StatusBadge from './StatusBadge';
+import {
+  CATEGORY_BADGE_CLASS,
+  DANGER_BUTTON_CLASS,
+  PRIMARY_BUTTON_CLASS,
+  SECONDARY_BUTTON_CLASS,
+  TEXT_INPUT_CLASS,
+} from '../utils/uiClasses';
 
 export default function SlotDetailsModal({ slot, onClose, onBook, onCancel }) {
   const [isBooking, setIsBooking] = useState(false);
@@ -41,27 +49,11 @@ export default function SlotDetailsModal({ slot, onClose, onBook, onCancel }) {
     >
       <div
         className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
-        onClick={(e) => e.stopPropagation()}
+        onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between gap-2">
-          <span className="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">
-            {category}
-          </span>
-
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-              isAvailable
-                ? 'bg-emerald-50 text-emerald-700'
-                : 'bg-slate-100 text-slate-600'
-            }`}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                isAvailable ? 'bg-emerald-500' : 'bg-slate-400'
-              }`}
-            />
-            {status}
-          </span>
+          <span className={CATEGORY_BADGE_CLASS}>{category}</span>
+          <StatusBadge isAvailable={isAvailable} label={status} />
         </div>
 
         <h2
@@ -111,7 +103,7 @@ export default function SlotDetailsModal({ slot, onClose, onBook, onCancel }) {
                 }}
                 placeholder="Enter your name"
                 autoFocus
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                className={TEXT_INPUT_CLASS}
               />
               {error && (
                 <p className="mt-1 text-xs font-medium text-red-600" role="alert">
@@ -123,14 +115,14 @@ export default function SlotDetailsModal({ slot, onClose, onBook, onCancel }) {
             <div className="flex gap-3">
               <button
                 type="submit"
-                className="flex-1 cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                className={`${PRIMARY_BUTTON_CLASS} flex-1`}
               >
                 Confirm Booking
               </button>
               <button
                 type="button"
                 onClick={handleCancelForm}
-                className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
+                className={SECONDARY_BUTTON_CLASS}
               >
                 Cancel
               </button>
@@ -142,7 +134,7 @@ export default function SlotDetailsModal({ slot, onClose, onBook, onCancel }) {
               <button
                 type="button"
                 onClick={() => setIsBooking(true)}
-                className="flex-1 cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                className={`${PRIMARY_BUTTON_CLASS} flex-1`}
               >
                 Book Slot
               </button>
@@ -150,7 +142,7 @@ export default function SlotDetailsModal({ slot, onClose, onBook, onCancel }) {
               <button
                 type="button"
                 onClick={() => onCancel(id)}
-                className="flex-1 cursor-pointer rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-600 transition hover:border-red-400 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+                className={`${DANGER_BUTTON_CLASS} flex-1`}
               >
                 Cancel Booking
               </button>
@@ -159,7 +151,7 @@ export default function SlotDetailsModal({ slot, onClose, onBook, onCancel }) {
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
+              className={SECONDARY_BUTTON_CLASS}
             >
               Close
             </button>

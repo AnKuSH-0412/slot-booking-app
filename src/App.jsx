@@ -8,19 +8,22 @@ export default function App() {
   const [slots, setSlots] = useState(INITIAL_SLOTS);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedSlot, setSelectedSlot] = useState(null);
+  const [selectedSlotId, setSelectedSlotId] = useState(null);
 
   function handleBookSlot(slotId, bookerName) {
+    const trimmedName = bookerName.trim();
+    if (!trimmedName) return;
+
     setSlots((prevSlots) =>
       prevSlots.map((slot) =>
         slot.id === slotId
-          ? { ...slot, status: 'Booked', bookedBy: bookerName.trim() }
+          ? { ...slot, status: 'Booked', bookedBy: trimmedName }
           : slot
       )
     );
   }
 
-  const handleCancelSlot = (slotId) => {
+  function handleCancelSlot(slotId) {
     setSlots((prevSlots) =>
       prevSlots.map((slot) =>
         slot.id === slotId
@@ -28,21 +31,24 @@ export default function App() {
           : slot
       )
     );
-  };
+  }
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredSlots = slots.filter(({ category,time, title }) => {
+  const filteredSlots = slots.filter(({ category, time, title }) => {
     const matchesCategory =
       selectedCategory === 'All' || category === selectedCategory;
-    const matchesSearch = title.toLowerCase().includes(normalizedQuery) || time.toLowerCase().includes(normalizedQuery);
+    const matchesSearch =
+      title.toLowerCase().includes(normalizedQuery) ||
+      time.toLowerCase().includes(normalizedQuery);
 
     return matchesCategory && matchesSearch;
   });
 
-  const activeSlot = selectedSlot
-    ? slots.find((slot) => slot.id === selectedSlot.id) ?? null
-    : null;
+  const activeSlot =
+    selectedSlotId !== null
+      ? slots.find((slot) => slot.id === selectedSlotId) ?? null
+      : null;
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -57,19 +63,23 @@ export default function App() {
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <SlotList
           slots={filteredSlots}
+          searchQuery={searchQuery}
+          selectedCategory={selectedCategory}
           onBookSlot={handleBookSlot}
           onCancelSlot={handleCancelSlot}
-          onViewDetails={setSelectedSlot}
+          onViewDetails={setSelectedSlotId}
         />
       </main>
 
-      <SlotDetailsModal
-        key={activeSlot?.id}
-        slot={activeSlot}
-        onClose={() => setSelectedSlot(null)}
-        onBook={handleBookSlot}
-        onCancel={handleCancelSlot}
-      />
+      {activeSlot && (
+        <SlotDetailsModal
+          key={activeSlot.id}
+          slot={activeSlot}
+          onClose={() => setSelectedSlotId(null)}
+          onBook={handleBookSlot}
+          onCancel={handleCancelSlot}
+        />
+      )}
     </div>
   );
 }

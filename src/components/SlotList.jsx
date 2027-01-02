@@ -1,7 +1,10 @@
 import SlotCard from './SlotCard';
+import StatusBadge from './StatusBadge';
 
 export default function SlotList({
   slots,
+  searchQuery,
+  selectedCategory,
   onBookSlot,
   onCancelSlot,
   onViewDetails,
@@ -10,6 +13,15 @@ export default function SlotList({
     ({ status }) => status === 'Available'
   ).length;
 
+  const trimmedQuery = searchQuery.trim();
+  let emptyMessage = 'No slots available.';
+
+  if (trimmedQuery) {
+    emptyMessage = `No slots match "${trimmedQuery}".`;
+  } else if (selectedCategory !== 'All') {
+    emptyMessage = `No slots found in ${selectedCategory}.`;
+  }
+
   return (
     <section aria-label="Time slots">
       <div className="mb-4 flex items-center justify-between gap-3">
@@ -17,25 +29,16 @@ export default function SlotList({
           Available Slots
         </h2>
 
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-            availableCount > 0
-              ? 'bg-emerald-50 text-emerald-700'
-              : 'bg-slate-100 text-slate-600'
-          }`}
-        >
-          <span
-            className={`h-1.5 w-1.5 rounded-full ${
-              availableCount > 0 ? 'bg-emerald-500' : 'bg-slate-400'
-            }`}
-          />
-          {availableCount} Available
-        </span>
+        <StatusBadge
+          isAvailable={availableCount > 0}
+          label={`${availableCount} Available`}
+          size="md"
+        />
       </div>
 
       {slots.length === 0 ? (
         <p className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-          No slots match your search.
+          {emptyMessage}
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

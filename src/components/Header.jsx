@@ -58,9 +58,9 @@ export default function Header({
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search slots by title..."
-            aria-label="Search slots by title"
+            onChange={(event) => onSearchChange(event.target.value)}
+            placeholder="Search slots by title or time..."
+            aria-label="Search slots by title or time"
             className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
           />
 

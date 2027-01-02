@@ -7,6 +7,7 @@ export const INITIAL_SLOTS = [
     category: 'Mock Interview',
     time: '10:00 AM – 10:45 AM',
     status: 'Available',
+    bookedBy: '',
   },
   {
     id: 2,
@@ -14,6 +15,7 @@ export const INITIAL_SLOTS = [
     category: 'Mock Interview',
     time: '2:00 PM – 2:45 PM',
     status: 'Booked',
+    bookedBy: '',
   },
   {
     id: 3,
@@ -21,6 +23,7 @@ export const INITIAL_SLOTS = [
     category: 'Lab Slot',
     time: '11:00 AM – 12:30 PM',
     status: 'Available',
+    bookedBy: '',
   },
   {
     id: 4,
@@ -28,6 +31,7 @@ export const INITIAL_SLOTS = [
     category: 'Lab Slot',
     time: '3:30 PM – 5:00 PM',
     status: 'Available',
+    bookedBy: '',
   },
   {
     id: 5,
@@ -35,6 +39,7 @@ export const INITIAL_SLOTS = [
     category: 'Advising',
     time: '1:00 PM – 1:30 PM',
     status: 'Available',
+    bookedBy: '',
   },
   {
     id: 6,
@@ -42,19 +47,6 @@ export const INITIAL_SLOTS = [
     category: 'Advising',
     time: '4:00 PM – 4:30 PM',
     status: 'Booked',
-  },
-    {
-    id: 7,
-    title: 'Resume & Career Review',
-    category: 'Advising',
-    time: '4:00 PM – 4:30 PM',
-    status: 'Booked',
-  },
-    {
-    id: 8,
-    title: 'Resume & Career Review',
-    category: 'Advising',
-    time: '4:00 PM – 4:30 PM',
-    status: 'Booked',
+    bookedBy: '',
   },
 ];
